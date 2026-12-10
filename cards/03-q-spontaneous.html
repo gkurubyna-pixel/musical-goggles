@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="card.css">
+<script src="card-kit.js"></script>
+</head>
+<body>
+  <span class="q-num">질문 1</span>
+  <p>다음 중 외부의 도움 없이 <b>저절로</b> 일어나는 과정을 모두 고르고, 고른 과정에서 엔트로피가 어떻게 변하는지 까닭과 함께 서술하시오.</p>
+  <div class="choices" id="choices">
+    <label><input type="checkbox" value="ㄱ"><span>ㄱ. 물에 떨어뜨린 잉크 한 방울이 물 전체로 퍼진다.</span></label>
+    <label><input type="checkbox" value="ㄴ"><span>ㄴ. 물 전체에 퍼진 잉크가 다시 한 방울로 모인다.</span></label>
+    <label><input type="checkbox" value="ㄷ"><span>ㄷ. 뜨거운 물체와 차가운 물체를 접촉시키면 뜨거운 물체에서 차가운 물체로 열이 이동한다.</span></label>
+    <label><input type="checkbox" value="ㄹ"><span>ㄹ. 차가운 물체에서 뜨거운 물체로 열이 저절로 이동한다.</span></label>
+  </div>
+  <div class="cond">조건: '경우의 수'라는 말을 넣어 문장으로 서술할 것.</div>
+  <textarea id="why" maxlength="2000" placeholder="까닭을 문장으로 쓰세요."></textarea>
+  <div class="row"><button class="btn" id="submit">제출</button><span class="status" id="status"></span></div>
+
+<script>
+  const boxes = [...document.querySelectorAll('#choices input')];
+  const why = document.getElementById('why');
+  Card.form({
+    button: document.getElementById('submit'),
+    status: document.getElementById('status'),
+    validate() {
+      if (!boxes.some(b => b.checked)) return '보기를 하나 이상 고르세요.';
+      if (why.value.trim().length < 10) return '까닭을 10자 이상 문장으로 쓰세요.';
+    },
+    collect() {
+      const sel = boxes.filter(b => b.checked).map(b => b.value).join(', ');
+      return '선택: ' + sel + '\n까닭: ' + why.value.trim();
+    },
+    restore(t) {
+      const m = /^선택: (.*)\n까닭: ([\s\S]*)$/.exec(t);
+      if (!m) return;
+      const sel = m[1].split(/,\s*/);
+      boxes.forEach(b => b.checked = sel.includes(b.value));
+      why.value = m[2];
+    }
+  });
+</script>
+</body>
+</html>

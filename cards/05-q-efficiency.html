@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="card.css">
+<script src="card-kit.js"></script>
+</head>
+<body>
+  <span class="q-num">질문 2</span>
+  <p>어떤 열기관이 한 번 순환하는 동안 고열원에서 $1000\,\text{J}$의 열을 흡수하고 외부에 $300\,\text{J}$의 일을 한다.</p>
+
+  <p class="sub-q">(1) 이 열기관이 저열원으로 방출하는 열과 열효율을 구하는 과정을 식과 함께 쓰시오.</p>
+  <textarea id="a1" maxlength="2000" placeholder="구하는 과정을 쓰세요."></textarea>
+
+  <p class="sub-q">(2) 이 열기관의 열효율을 1로 만들 수 없는 까닭을 열역학 제2법칙을 이용하여 서술하시오.</p>
+  <textarea id="a2" maxlength="2000" placeholder="까닭을 문장으로 쓰세요."></textarea>
+
+  <div class="row"><button class="btn" id="submit">제출</button><span class="status" id="status"></span></div>
+
+<script>
+  const a1 = document.getElementById('a1'), a2 = document.getElementById('a2');
+  const SEP = '\n[2]\n';
+  Card.form({
+    button: document.getElementById('submit'),
+    status: document.getElementById('status'),
+    validate() {
+      if (a1.value.trim().length < 5) return '(1)의 풀이 과정을 쓰세요.';
+      if (a2.value.trim().length < 10) return '(2)의 까닭을 10자 이상 문장으로 쓰세요.';
+    },
+    collect() { return '[1]\n' + a1.value.trim() + SEP + a2.value.trim(); },
+    restore(t) {
+      const i = t.indexOf(SEP);
+      if (!t.startsWith('[1]\n') || i < 0) return;
+      a1.value = t.slice(4, i); a2.value = t.slice(i + SEP.length);
+    }
+  });
+</script>
+</body>
+</html>

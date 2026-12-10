@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="card.css">
+<script src="card-kit.js"></script>
+<style>
+  #cv { display: block; width: 100%; border-radius: 12px; background: #0f172a; }
+  .bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin-top: 8px; background: #e5e7eb; }
+  .bar .l { background: #f59e0b; transition: width .2s; }
+  .bar .r { background: #38bdf8; transition: width .2s; }
+  .stats { display: flex; justify-content: space-between; font-size: 15px; margin-top: 4px; }
+  .omega { font-size: 16px; margin-top: 6px; }
+</style>
+</head>
+<body>
+  <h2>칸막이를 치우면 기체는 어떻게 될까?</h2>
+  <canvas id="cv"></canvas>
+  <div class="bar"><div class="l" id="barL"></div><div class="r" id="barR"></div></div>
+  <div class="stats"><span>왼쪽 <b id="nl">0</b>개</span><span>오른쪽 <b id="nr">0</b>개</span></div>
+  <div class="box blue omega" id="omega"></div>
+  <div class="row">
+    <button class="btn" id="wallBtn">칸막이 치우기</button>
+    <button class="btn ghost" id="playBtn">일시정지</button>
+    <button class="btn ghost" id="resetBtn">처음으로</button>
+  </div>
+  <p class="muted">입자 하나하나는 아무 방향으로나 움직이지만, 고르게 퍼진 배치가 나올 수 있는 경우의 수가 압도적으로 많습니다.</p>
+
+<script>
+(() => {
+  const N = 150;
+  const cv = document.getElementById('cv'), g = cv.getContext('2d');
+  const nl = document.getElementById('nl'), nr = document.getElementById('nr');
+  const barL = document.getElementById('barL'), barR = document.getElementById('barR');
+  const omega = document.getElementById('omega');
+  const wallBtn = document.getElementById('wallBtn'), playBtn = document.getElementById('playBtn');
+  let W = 0, H = 0, P = [], wall = true, playing = true, visible = true, raf = 0, frame = 0;
+
+  // log10(n!) 미리 계산 → 경우의 수 C(N,k)를 10의 거듭제곱으로 표시
+  const lf = [0]; for (let i = 1; i <= N; i++) lf[i] = lf[i - 1] + Math.log10(i);
+  const log10C = k => lf[N] - lf[k] - lf[N - k];
+
+  function size() {
+    const dpr = window.devicePixelRatio || 1;
+    const oldW = W || 1, oldH = H || 1;
+    W = cv.clientWidth; H = Math.round(W * 0.42);
+    cv.style.height = H + 'px';
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (const p of P) { p.x *= W / oldW; p.y *= H / oldH; }
+  }
+  function reset() {
+    wall = true; wallBtn.disabled = false; P = [];
+    const v = W * 0.004;
+    for (let i = 0; i < N; i++) {
+      const a = Math.random() * Math.PI * 2, s = v * (0.5 + Math.random());
+      P.push({ x: 6 + Math.random() * (W / 2 - 12), y: 6 + Math.random() * (H - 12), vx: Math.cos(a) * s, vy: Math.sin(a) * s });
+    }
+    draw(); stats();
+  }
+  function step() {
+    const r = 3, mid = W / 2;
+    for (const p of P) {
+      const ox = p.x;
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < r) { p.x = r; p.vx = -p.vx; }
+      if (p.x > W - r) { p.x = W - r; p.vx = -p.vx; }
+      if (p.y < r) { p.y = r; p.vy = -p.vy; }
+      if (p.y > H - r) { p.y = H - r; p.vy = -p.vy; }
+      if (wall && ox < mid && p.x >= mid - r) { p.x = mid - r; p.vx = -Math.abs(p.vx); }
+    }
+  }
+  function draw() {
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#0f172a'; g.fillRect(0, 0, W, H);
+    const mid = W / 2;
+    if (wall) { g.fillStyle = '#e2e8f0'; g.fillRect(mid - 2, 0, 4, H); }
+    else { g.strokeStyle = 'rgba(226,232,240,.25)'; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(mid, 0); g.lineTo(mid, H); g.stroke(); g.setLineDash([]); }
+    for (const p of P) {
+      g.fillStyle = p.x < mid ? '#f59e0b' : '#38bdf8';
+      g.beginPath(); g.arc(p.x, p.y, 3, 0, Math.PI * 2); g.fill();
+    }
+  }
+  function stats() {
+    const mid = W / 2;
+    let left = 0; for (const p of P) if (p.x < mid) left++;
+    const right = N - left;
+    nl.textContent = left; nr.textContent = right;
+    barL.style.width = (left / N * 100) + '%'; barR.style.width = (right / N * 100) + '%';
+    const e = log10C(right);
+    omega.textContent = '';
+    const t = document.createElement('span');
+    t.textContent = `이 배치(오른쪽에 ${right}개)가 나올 수 있는 경우의 수 = ₁₅₀C${toSub(right)} ≈ ` + (e < 0.5 ? '1' : '10');
+    const sup = document.createElement('sup'); sup.textContent = e < 0.5 ? '' : Math.round(e);
+    omega.append(t, sup);
+  }
+  function toSub(n) { return String(n).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]); }
+  function loop() {
+    raf = 0;
+    if (!playing || !visible) return;
+    step(); draw();
+    if (++frame % 6 === 0) stats();
+    raf = requestAnimationFrame(loop);
+  }
+  function kick() { if (!raf && playing && visible) raf = requestAnimationFrame(loop); }
+
+  wallBtn.onclick = () => { wall = false; wallBtn.disabled = true; kick(); };
+  playBtn.onclick = () => { playing = !playing; playBtn.textContent = playing ? '일시정지' : '재생'; kick(); };
+  document.getElementById('resetBtn').onclick = () => { reset(); kick(); };
+  Card.onVisible(v => { visible = v; kick(); });   // 화면 밖이면 멈춰서 기기 부담을 줄임
+  new ResizeObserver(() => { if (cv.clientWidth && cv.clientWidth !== W) { size(); draw(); } }).observe(cv);
+
+  size(); reset(); kick();
+})();
+</script>
+</body>
+</html>

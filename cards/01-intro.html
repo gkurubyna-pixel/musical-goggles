@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="card.css">
+<script src="card-kit.js"></script>
+</head>
+<body>
+  <h2>왜 어떤 일은 거꾸로 일어나지 않을까?</h2>
+  <p class="lead"><span id="hello"></span>뜨거운 커피는 저절로 식지만, 식은 커피가 저절로 다시 뜨거워지는 일은 없습니다.</p>
+
+  <div class="box">
+    <p>열역학 제1법칙은 에너지가 보존된다는 법칙입니다.</p>
+    <div class="formula">$Q = \Delta U + W$</div>
+    <p class="muted">$Q$: 기체가 흡수한 열, $\Delta U$: 내부 에너지 변화, $W$: 기체가 외부에 한 일</p>
+  </div>
+
+  <div class="box yellow">
+    <p>커피가 다시 뜨거워져도 에너지 보존에는 어긋나지 않습니다. 그런데도 그런 일은 일어나지 않습니다.</p>
+    <p><b>오늘의 질문:</b> 자연에서 일어나는 과정의 <b>방향</b>은 무엇이 정할까?</p>
+  </div>
+
+  <script>
+    Card.onInit(c => {
+      if (c.role === 'student') Card.text(document.getElementById('hello'), c.name + ' 학생, ');
+    });
+  </script>
+</body>
+</html>

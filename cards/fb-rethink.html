@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="card.css">
+<script src="card-kit.js"></script>
+</head>
+<body>
+  <h2>🤔 한 번 더 생각해 볼까요?</h2>
+  <p class="muted" id="about"></p>
+
+  <div class="box" id="mineBox" hidden>
+    <p><b>내가 처음 쓴 답</b></p>
+    <p class="prewrap" id="mine"></p>
+  </div>
+
+  <div class="box purple">
+    <p><b>선생님 코멘트</b></p>
+    <p class="prewrap" id="comment"></p>
+  </div>
+
+  <div class="box yellow">
+    <p>에너지가 보존된다는 것(제1법칙)은 에너지의 <b>양</b>에 대한 이야기입니다. 과정이 어느 <b>방향</b>으로 일어나는지는 제2법칙이 알려 줍니다.</p>
+  </div>
+
+  <p><b>고쳐 쓴 답</b></p>
+  <textarea id="ans" maxlength="3000" placeholder="코멘트를 읽고 처음 답에서 고칠 부분을 고쳐 다시 쓰세요."></textarea>
+  <div class="row"><button class="btn" id="submit">제출</button><span class="status" id="status"></span></div>
+
+<script>
+  const ans = document.getElementById('ans');
+  Card.onInit(c => {
+    Card.text(document.getElementById('comment'), c.comment || '답의 까닭 부분을 다시 살펴보세요.');
+    if (c.refTitle) Card.text(document.getElementById('about'), '「' + c.refTitle + '」에 대한 피드백');
+    if (c.refAnswer) {
+      Card.text(document.getElementById('mine'), c.refAnswer);
+      document.getElementById('mineBox').hidden = false;
+      if (!c.submitted && !ans.value) ans.value = c.refAnswer;   // 처음 답을 고쳐 쓰기 쉽게 미리 채움
+    }
+  });
+  Card.form({
+    button: document.getElementById('submit'),
+    status: document.getElementById('status'),
+    validate() { if (ans.value.trim().length < 10) return '10자 이상 문장으로 쓰세요.'; },
+    collect() { return ans.value.trim(); },
+    restore(t) { ans.value = t; }
+  });
+</script>
+</body>
+</html>

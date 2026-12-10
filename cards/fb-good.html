@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="card.css">
+<script src="card-kit.js"></script>
+</head>
+<body>
+  <h2>✔ 잘 해냈어요</h2>
+  <p class="muted" id="about"></p>
+  <div class="box purple">
+    <p><b>선생님 코멘트</b></p>
+    <p class="prewrap" id="comment"></p>
+  </div>
+
+  <span class="q-num">도전 질문</span>
+  <p>냉장고는 차가운 내부에서 뜨거운 바깥으로 열을 옮긴다. 이것이 열역학 제2법칙에 어긋나지 않는 까닭을 서술하시오.</p>
+  <textarea id="ans" maxlength="2000" placeholder="까닭을 문장으로 쓰세요."></textarea>
+  <div class="row"><button class="btn" id="submit">제출</button><span class="status" id="status"></span></div>
+
+<script>
+  const ans = document.getElementById('ans');
+  Card.onInit(c => {
+    Card.text(document.getElementById('comment'), c.comment || '핵심을 정확하게 짚었어요.');
+    if (c.refTitle) Card.text(document.getElementById('about'), '「' + c.refTitle + '」에 대한 피드백');
+  });
+  Card.form({
+    button: document.getElementById('submit'),
+    status: document.getElementById('status'),
+    validate() { if (ans.value.trim().length < 10) return '10자 이상 문장으로 쓰세요.'; },
+    collect() { return ans.value.trim(); },
+    restore(t) { ans.value = t; }
+  });
+</script>
+</body>
+</html>

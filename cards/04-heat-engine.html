@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="card.css">
+<script src="card-kit.js"></script>
+<style>
+  svg { display: block; width: 100%; max-width: 520px; margin: 4px auto; }
+  .flow { stroke-dasharray: 10 8; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -18; } }
+  body.paused .flow { animation-play-state: paused; }
+  text { font-family: inherit; }
+</style>
+</head>
+<body>
+  <h2>열기관: 열을 일로 바꾸는 장치</h2>
+  <svg viewBox="0 0 520 330" role="img" aria-label="고열원에서 열 Q_H를 흡수해 일 W를 하고 저열원으로 열 Q_C를 방출하는 열기관">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+      </marker>
+    </defs>
+    <rect x="110" y="10" width="220" height="56" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+    <text x="220" y="45" text-anchor="middle" font-size="20" fill="#991b1b">고열원 (온도 T<tspan baseline-shift="sub" font-size="14">H</tspan>)</text>
+
+    <circle cx="220" cy="165" r="52" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+    <text x="220" y="172" text-anchor="middle" font-size="20" fill="#0f172a">열기관</text>
+
+    <rect x="110" y="264" width="220" height="56" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <text x="220" y="299" text-anchor="middle" font-size="20" fill="#1e3a8a">저열원 (온도 T<tspan baseline-shift="sub" font-size="14">C</tspan>)</text>
+
+    <line class="flow" x1="220" y1="68" x2="220" y2="108" stroke="#ef4444" stroke-width="7"/>
+    <path d="M220,98 L220,110" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+    <text x="236" y="94" font-size="20" fill="#b91c1c">Q<tspan baseline-shift="sub" font-size="14">H</tspan></text>
+
+    <line class="flow" x1="274" y1="165" x2="410" y2="165" stroke="#16a34a" stroke-width="7"/>
+    <path d="M400,165 L418,165" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+    <text x="430" y="172" font-size="22" fill="#15803d">W</text>
+
+    <line class="flow" x1="220" y1="219" x2="220" y2="256" stroke="#3b82f6" stroke-width="7"/>
+    <path d="M220,248 L220,260" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+    <text x="236" y="246" font-size="20" fill="#1d4ed8">Q<tspan baseline-shift="sub" font-size="14">C</tspan></text>
+  </svg>
+
+  <div class="box">
+    <p>한 번 순환하는 동안 에너지 보존: $Q_H = W + Q_C$</p>
+    <div class="formula">$e = \dfrac{W}{Q_H} = 1 - \dfrac{Q_C}{Q_H}$</div>
+  </div>
+  <div class="box yellow">
+    <p>열역학 제2법칙에 따르면 순환하는 열기관은 흡수한 열을 모두 일로 바꿀 수 없습니다. 즉 $Q_C$는 0이 될 수 없습니다.</p>
+  </div>
+  <script>
+    Card.onVisible(v => document.body.classList.toggle('paused', !v));
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+/* 카드 공통 스타일 */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: transparent; }
+body {
+  padding: 10px 16px 16px;
+  color: #1d2430;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+h2 { font-size: 20px; margin: 4px 0 8px; }
+p { margin: 6px 0; }
+.lead { font-size: 18px; }
+.muted { color: #6b7280; font-size: 15px; }
+.box { background: #f6f7f9; border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+.box.blue { background: #eef4ff; }
+.box.yellow { background: #fff8e1; }
+.box.purple { background: #f1ebff; }
+.formula { text-align: center; font-size: 20px; margin: 10px 0; }
+.q-num { display: inline-block; background: #2f6fdb; color: #fff; border-radius: 8px; padding: 0 10px; font-size: 14px; font-weight: 600; }
+.choices { margin: 10px 0; display: grid; gap: 6px; }
+.choices label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid #e3e6eb; border-radius: 10px; cursor: pointer; background: #fff; }
+.choices input { margin-top: 6px; width: 18px; height: 18px; flex: none; }
+.cond { font-size: 15px; color: #6b4e00; background: #fff8e1; border-radius: 10px; padding: 6px 12px; margin: 8px 0; }
+.sub-q { margin-top: 12px; padding-left: 2.2em; text-indent: -2.2em; }
+textarea {
+  display: block; width: 100%; min-height: 96px; resize: vertical;
+  font: inherit; font-size: 16px; padding: 10px 12px;
+  border: 1px solid #d5d9e0; border-radius: 10px; background: #fff;
+}
+textarea:focus { outline: 2px solid #b9cff5; border-color: #2f6fdb; }
+.row { display: flex; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+.btn {
+  font: inherit; font-size: 16px; cursor: pointer;
+  background: #2f6fdb; color: #fff; border: 0; border-radius: 10px; padding: 8px 20px;
+}
+.btn.ghost { background: #fff; color: #1d2430; border: 1px solid #d5d9e0; }
+.btn:disabled { opacity: .5; cursor: default; }
+.status { font-size: 15px; color: #6b7280; }
+.status.ok { color: #18864b; font-weight: 600; }
+.status.warn { color: #c2410c; }
+.prewrap { white-space: pre-wrap; }
