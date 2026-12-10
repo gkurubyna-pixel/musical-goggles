@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수업톡</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  // 수업톡 설정 — 웹 앱 주소를 바꿀 때는 이 파일만 고치면 됩니다.
+  // 주소 끝에 ?demo 를 붙여 열면 이 주소를 쓰지 않고 데모 모드로 동작합니다.
+  window.SUTALK_CONFIG = {
+    API_URL: 'https://script.google.com/macros/s/AKfycbylUxz_rEsHRJnzQOb7IhvrF22V7fieqb3w-EXJRhnLfT53vckIe2PRo6XBR6ahMbrvkw/exec',
+    TITLE: '수업톡'
+  };
+</script>
+</head>
+<body>
+  <div id="demoBadge" class="demo-badge" hidden>데모 모드 · 이 브라우저 안에서만 동작</div>
+  <div id="app"></div>
+  <script src="app.js"></script>
+</body>
+</html>
